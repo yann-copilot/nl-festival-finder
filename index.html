@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NL Festival Finder</title>
+  <style>
+    body { font-family: Inter, system-ui, Arial, sans-serif; margin:0; background:#0b1220; color:#e5e7eb; }
+    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
+    h1 { margin:0 0 8px; }
+    .sub { color:#9ca3af; margin-bottom:24px; }
+    .controls { display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:18px; }
+    input, select { padding:10px 12px; border-radius:10px; border:1px solid #334155; background:#111827; color:#e5e7eb; }
+    .card { background:#111827; border:1px solid #1f2937; border-radius:14px; padding:14px; margin:10px 0; }
+    .meta { color:#9ca3af; font-size:14px; }
+    a { color:#93c5fd; text-decoration:none; }
+    .pill { display:inline-block; background:#1e293b; color:#bfdbfe; padding:4px 8px; border-radius:999px; font-size:12px; margin-right:6px; }
+    .footer { margin-top:24px; color:#94a3b8; font-size:13px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>🇳🇱 NL Festival Finder</h1>
+    <div class="sub">Upcoming festivals in the Netherlands. Quick searchable list with official links.</div>
+
+    <div class="controls">
+      <input id="search" placeholder="Search festival or city..." />
+      <select id="month">
+        <option value="">All months</option>
+      </select>
+    </div>
+
+    <div id="list"></div>
+    <div class="footer">Data source: curated public festival schedules (seed list). Last updated: 2026-03-04.</div>
+  </div>
+
+  <script>
+    const festivals = [
+      { name: "Paaspop", city: "Schijndel", date: "2026-04-03", tags:["music","multi-genre"], url:"https://www.paaspop.nl" },
+      { name: "Kingsland Festival", city: "Amsterdam", date: "2026-04-27", tags:["electronic"], url:"https://kingslandfestival.nl" },
+      { name: "Liberation Festival", city: "Zwolle", date: "2026-05-05", tags:["music","national"], url:"https://www.bevrijdingsfestivaloverijssel.nl" },
+      { name: "Best Kept Secret", city: "Hilvarenbeek", date: "2026-06-12", tags:["indie","alt"], url:"https://www.bestkeptsecret.nl" },
+      { name: "Pinkpop", city: "Landgraaf", date: "2026-06-19", tags:["rock","mainstream"], url:"https://www.pinkpop.nl" },
+      { name: "Down The Rabbit Hole", city: "Beuningen", date: "2026-07-03", tags:["indie","electronic"], url:"https://downtherabbithole.nl" },
+      { name: "Awakenings Summer Festival", city: "Hilvarenbeek", date: "2026-07-10", tags:["techno"], url:"https://www.awakenings.com" },
+      { name: "North Sea Jazz Festival", city: "Rotterdam", date: "2026-07-10", tags:["jazz"], url:"https://www.northseajazz.com" },
+      { name: "Dekmantel Festival", city: "Amsterdam", date: "2026-07-31", tags:["electronic","underground"], url:"https://www.dekmantelfestival.com" },
+      { name: "Lowlands", city: "Biddinghuizen", date: "2026-08-21", tags:["multi-genre"], url:"https://lowlands.nl" },
+      { name: "Mysteryland", city: "Haarlemmermeer", date: "2026-08-28", tags:["electronic"], url:"https://www.mysteryland.nl" },
+      { name: "Into The Great Wide Open", city: "Vlieland", date: "2026-09-03", tags:["indie","arts"], url:"https://www.intothegreatwideopen.nl" },
+      { name: "Amsterdam Dance Event", city: "Amsterdam", date: "2026-10-21", tags:["electronic","conference"], url:"https://www.amsterdam-dance-event.nl" }
+    ];
+
+    const search = document.getElementById('search');
+    const month = document.getElementById('month');
+    const list = document.getElementById('list');
+
+    const months = [...new Set(festivals.map(f => new Date(f.date).toLocaleString('en-US', { month: 'long' })))];
+    months.forEach(m => {
+      const o = document.createElement('option');
+      o.value = m; o.textContent = m; month.appendChild(o);
+    });
+
+    function render() {
+      const q = search.value.toLowerCase().trim();
+      const m = month.value;
+      const now = new Date();
+      now.setHours(0,0,0,0);
+      const filtered = festivals
+        .filter(f => new Date(f.date) >= now)
+        .filter(f => !q || `${f.name} ${f.city} ${f.tags.join(' ')}`.toLowerCase().includes(q))
+        .filter(f => !m || new Date(f.date).toLocaleString('en-US', { month: 'long' }) === m)
+        .sort((a,b)=>a.date.localeCompare(b.date));
+
+      list.innerHTML = filtered.length ? filtered.map(f => `
+        <div class="card">
+          <div><strong>${f.name}</strong></div>
+          <div class="meta">${new Date(f.date).toLocaleDateString('en-GB', { weekday:'short', day:'2-digit', month:'short', year:'numeric' })} · ${f.city}</div>
+          <div style="margin:8px 0;">${f.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div>
+          <a href="${f.url}" target="_blank" rel="noopener">Official site ↗</a>
+        </div>`).join('') : '<div class="card">No upcoming festivals match your filters.</div>';
+    }
+
+    search.addEventListener('input', render);
+    month.addEventListener('change', render);
+    render();
+  </script>
+</body>
+</html>
