@@ -3,87 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NL Festival Finder</title>
+  <title>Festival Finder NL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    body { font-family: Inter, system-ui, Arial, sans-serif; margin:0; background:#0b1220; color:#e5e7eb; }
-    .wrap { max-width: 980px; margin: 0 auto; padding: 32px 16px 64px; }
-    h1 { margin:0 0 8px; }
-    .sub { color:#9ca3af; margin-bottom:24px; }
-    .controls { display:grid; grid-template-columns: 1fr 1fr; gap:12px; margin-bottom:18px; }
-    input, select { padding:10px 12px; border-radius:10px; border:1px solid #334155; background:#111827; color:#e5e7eb; }
-    .card { background:#111827; border:1px solid #1f2937; border-radius:14px; padding:14px; margin:10px 0; }
-    .meta { color:#9ca3af; font-size:14px; }
-    a { color:#93c5fd; text-decoration:none; }
-    .pill { display:inline-block; background:#1e293b; color:#bfdbfe; padding:4px 8px; border-radius:999px; font-size:12px; margin-right:6px; }
-    .footer { margin-top:24px; color:#94a3b8; font-size:13px; }
+    :root { --bg:#070b14; --card:#12192a; --card-2:#0d1424; --text:#f8fafc; --muted:#94a3b8; --line:rgba(148,163,184,.2); --brand:#2563eb; --brand-2:#9333ea; --shadow:0 14px 40px rgba(0,0,0,.35);}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--text);background:radial-gradient(1000px 500px at 10% -10%,rgba(37,99,235,.28),transparent 60%),radial-gradient(1000px 500px at 90% -20%,rgba(147,51,234,.22),transparent 60%),var(--bg);min-height:100vh}.container{max-width:1180px;margin:0 auto;padding:22px 16px 56px}.hero{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:linear-gradient(120deg,rgba(37,99,235,.22),rgba(147,51,234,.18));box-shadow:var(--shadow);margin-bottom:20px}.hero-inner{padding:26px;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}.hero h1{margin:0 0 8px;font-size:clamp(1.6rem,2.8vw,2.4rem)}.hero p{margin:0;color:#dbeafe;max-width:58ch;line-height:1.5}.hero-banner{border-radius:16px;min-height:160px;background-image:linear-gradient(0deg,rgba(7,11,20,.45),rgba(7,11,20,.45)),url('https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=80');background-size:cover;background-position:center;border:1px solid rgba(255,255,255,.12)}.toolbar{background:rgba(8,13,24,.74);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:16px;padding:12px;display:grid;grid-template-columns:1fr 180px;gap:10px;margin-bottom:16px;position:sticky;top:10px;z-index:5}.input,.select{width:100%;border:1px solid var(--line);background:#0b1222;color:var(--text);border-radius:12px;padding:11px 12px;outline:none}.meta-row{display:flex;justify-content:space-between;align-items:center;margin:8px 2px 10px;color:var(--muted);font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}.card{background:linear-gradient(180deg,var(--card),var(--card-2));border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow);transition:transform .18s,border-color .18s;display:flex;flex-direction:column}.card:hover{transform:translateY(-4px);border-color:rgba(96,165,250,.55)}.thumb{height:150px;background-size:cover;background-position:center;border-bottom:1px solid var(--line);position:relative}.badge{position:absolute;top:10px;left:10px;background:rgba(15,23,42,.8);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:4px 8px;font-size:.72rem;font-weight:600}.content{padding:12px}.title{margin:0 0 5px;font-size:1rem}.sub{color:var(--muted);font-size:.86rem;margin-bottom:8px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.chip{font-size:.72rem;color:#dbeafe;background:rgba(37,99,235,.22);border:1px solid rgba(96,165,250,.35);border-radius:999px;padding:3px 8px}.actions{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px;border-top:1px dashed rgba(148,163,184,.25)}.date{font-size:.82rem;color:#bbf7d0}.link{text-decoration:none;color:#fff;background:linear-gradient(120deg,var(--brand),var(--brand-2));padding:7px 10px;border-radius:10px;font-size:.82rem;font-weight:600}.empty{border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center;color:var(--muted);background:rgba(15,23,42,.3)}.footer{margin-top:18px;color:var(--muted);font-size:.8rem;text-align:right}@media (max-width:880px){.hero-inner{grid-template-columns:1fr}.hero-banner{min-height:140px}.toolbar{grid-template-columns:1fr;position:static}}
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>🇳🇱 NL Festival Finder</h1>
-    <div class="sub">Upcoming festivals in the Netherlands. Quick searchable list with official links.</div>
-
-    <div class="controls">
-      <input id="search" placeholder="Search festival or city..." />
-      <select id="month">
-        <option value="">All months</option>
-      </select>
-    </div>
-
-    <div id="list"></div>
-    <div class="footer">Data source: curated public festival schedules (seed list). Last updated: 2026-03-04.</div>
+  <div class="container">
+    <section class="hero"><div class="hero-inner"><div><h1>Festival Finder NL</h1><p>Discover upcoming festivals across the Netherlands with a premium ticketing-style browsing experience. Search, filter by month, and jump to official festival pages.</p></div><div class="hero-banner" aria-hidden="true"></div></div></section>
+    <section class="toolbar"><input id="search" class="input" placeholder="Search by festival, city, or tag..." /><select id="month" class="select"><option value="">All months</option></select></section>
+    <div class="meta-row"><span id="counter"></span><span>🇳🇱 poster-style cards</span></div>
+    <main id="list" class="grid"></main>
+    <div class="footer">Data: curated festival list with official websites · Last updated: 2026-03-04</div>
   </div>
-
-  <script>
-    const festivals = [
-      { name: "Paaspop", city: "Schijndel", date: "2026-04-03", tags:["music","multi-genre"], url:"https://www.paaspop.nl" },
-      { name: "Kingsland Festival", city: "Amsterdam", date: "2026-04-27", tags:["electronic"], url:"https://kingslandfestival.nl" },
-      { name: "Liberation Festival", city: "Zwolle", date: "2026-05-05", tags:["music","national"], url:"https://www.bevrijdingsfestivaloverijssel.nl" },
-      { name: "Best Kept Secret", city: "Hilvarenbeek", date: "2026-06-12", tags:["indie","alt"], url:"https://www.bestkeptsecret.nl" },
-      { name: "Pinkpop", city: "Landgraaf", date: "2026-06-19", tags:["rock","mainstream"], url:"https://www.pinkpop.nl" },
-      { name: "Down The Rabbit Hole", city: "Beuningen", date: "2026-07-03", tags:["indie","electronic"], url:"https://downtherabbithole.nl" },
-      { name: "Awakenings Summer Festival", city: "Hilvarenbeek", date: "2026-07-10", tags:["techno"], url:"https://www.awakenings.com" },
-      { name: "North Sea Jazz Festival", city: "Rotterdam", date: "2026-07-10", tags:["jazz"], url:"https://www.northseajazz.com" },
-      { name: "Dekmantel Festival", city: "Amsterdam", date: "2026-07-31", tags:["electronic","underground"], url:"https://www.dekmantelfestival.com" },
-      { name: "Lowlands", city: "Biddinghuizen", date: "2026-08-21", tags:["multi-genre"], url:"https://lowlands.nl" },
-      { name: "Mysteryland", city: "Haarlemmermeer", date: "2026-08-28", tags:["electronic"], url:"https://www.mysteryland.nl" },
-      { name: "Into The Great Wide Open", city: "Vlieland", date: "2026-09-03", tags:["indie","arts"], url:"https://www.intothegreatwideopen.nl" },
-      { name: "Amsterdam Dance Event", city: "Amsterdam", date: "2026-10-21", tags:["electronic","conference"], url:"https://www.amsterdam-dance-event.nl" }
-    ];
-
-    const search = document.getElementById('search');
-    const month = document.getElementById('month');
-    const list = document.getElementById('list');
-
-    const months = [...new Set(festivals.map(f => new Date(f.date).toLocaleString('en-US', { month: 'long' })))];
-    months.forEach(m => {
-      const o = document.createElement('option');
-      o.value = m; o.textContent = m; month.appendChild(o);
-    });
-
-    function render() {
-      const q = search.value.toLowerCase().trim();
-      const m = month.value;
-      const now = new Date();
-      now.setHours(0,0,0,0);
-      const filtered = festivals
-        .filter(f => new Date(f.date) >= now)
-        .filter(f => !q || `${f.name} ${f.city} ${f.tags.join(' ')}`.toLowerCase().includes(q))
-        .filter(f => !m || new Date(f.date).toLocaleString('en-US', { month: 'long' }) === m)
-        .sort((a,b)=>a.date.localeCompare(b.date));
-
-      list.innerHTML = filtered.length ? filtered.map(f => `
-        <div class="card">
-          <div><strong>${f.name}</strong></div>
-          <div class="meta">${new Date(f.date).toLocaleDateString('en-GB', { weekday:'short', day:'2-digit', month:'short', year:'numeric' })} · ${f.city}</div>
-          <div style="margin:8px 0;">${f.tags.map(t=>`<span class="pill">${t}</span>`).join('')}</div>
-          <a href="${f.url}" target="_blank" rel="noopener">Official site ↗</a>
-        </div>`).join('') : '<div class="card">No upcoming festivals match your filters.</div>';
-    }
-
-    search.addEventListener('input', render);
-    month.addEventListener('change', render);
-    render();
-  </script>
+<script>
+const festivals=[
+{name:'Paaspop',city:'Schijndel',date:'2026-04-03',tags:['multi-genre','music'],url:'https://www.paaspop.nl',image:'https://images.unsplash.com/photo-1459749411175-04bf5292ceea?auto=format&fit=crop&w=1200&q=80'},
+{name:'Kingsland Festival',city:'Amsterdam',date:'2026-04-27',tags:['electronic'],url:'https://kingslandfestival.nl',image:'https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80'},
+{name:'Liberation Festival',city:'Zwolle',date:'2026-05-05',tags:['national','music'],url:'https://www.bevrijdingsfestivaloverijssel.nl',image:'https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1200&q=80'},
+{name:'Best Kept Secret',city:'Hilvarenbeek',date:'2026-06-12',tags:['indie','alternative'],url:'https://www.bestkeptsecret.nl',image:'https://images.unsplash.com/photo-1429962714451-bb934ecdc4ec?auto=format&fit=crop&w=1200&q=80'},
+{name:'Pinkpop',city:'Landgraaf',date:'2026-06-19',tags:['rock'],url:'https://www.pinkpop.nl',image:'https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1200&q=80'},
+{name:'Down The Rabbit Hole',city:'Beuningen',date:'2026-07-03',tags:['indie','electronic'],url:'https://downtherabbithole.nl',image:'https://images.unsplash.com/photo-1489515217757-5fd1be406fef?auto=format&fit=crop&w=1200&q=80'},
+{name:'Awakenings Summer Festival',city:'Hilvarenbeek',date:'2026-07-10',tags:['techno'],url:'https://www.awakenings.com',image:'https://images.unsplash.com/photo-1571266028243-7d5a12d7f4df?auto=format&fit=crop&w=1200&q=80'},
+{name:'North Sea Jazz Festival',city:'Rotterdam',date:'2026-07-10',tags:['jazz'],url:'https://www.northseajazz.com',image:'https://images.unsplash.com/photo-1511379938547-c1f69419868d?auto=format&fit=crop&w=1200&q=80'},
+{name:'Dekmantel Festival',city:'Amsterdam',date:'2026-07-31',tags:['electronic','underground'],url:'https://www.dekmantelfestival.com',image:'https://images.unsplash.com/photo-1498038432885-c6f3f1b912ee?auto=format&fit=crop&w=1200&q=80'},
+{name:'Lowlands',city:'Biddinghuizen',date:'2026-08-21',tags:['multi-genre'],url:'https://lowlands.nl',image:'https://images.unsplash.com/photo-1496024840928-4c417adf211d?auto=format&fit=crop&w=1200&q=80'},
+{name:'Mysteryland',city:'Haarlemmermeer',date:'2026-08-28',tags:['electronic'],url:'https://www.mysteryland.nl',image:'https://images.unsplash.com/photo-1429514513361-8fa32282fd5f?auto=format&fit=crop&w=1200&q=80'},
+{name:'Into The Great Wide Open',city:'Vlieland',date:'2026-09-03',tags:['indie','arts'],url:'https://www.intothegreatwideopen.nl',image:'https://images.unsplash.com/photo-1430232324554-8f4aebd06683?auto=format&fit=crop&w=1200&q=80'},
+{name:'Amsterdam Dance Event',city:'Amsterdam',date:'2026-10-21',tags:['electronic','conference'],url:'https://www.amsterdam-dance-event.nl',image:'https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=1200&q=80'}
+];
+const searchEl=document.getElementById('search'),monthEl=document.getElementById('month'),listEl=document.getElementById('list'),counterEl=document.getElementById('counter');
+[...new Set(festivals.map(f=>new Date(f.date).toLocaleString('en-US',{month:'long'})))].forEach(m=>{const o=document.createElement('option');o.value=m;o.textContent=m;monthEl.appendChild(o);});
+const fd=d=>new Date(d).toLocaleDateString('en-GB',{weekday:'short',day:'2-digit',month:'short',year:'numeric'});
+const dl=d=>{const n=new Date();n.setHours(0,0,0,0);const x=Math.round((new Date(d)-n)/86400000);return x<=0?'Happening now':`${x} day${x===1?'':'s'} left`;};
+function render(){const q=searchEl.value.trim().toLowerCase(),m=monthEl.value,t=new Date();t.setHours(0,0,0,0);const items=festivals.filter(f=>new Date(f.date)>=t).filter(f=>!q||`${f.name} ${f.city} ${f.tags.join(' ')}`.toLowerCase().includes(q)).filter(f=>!m||new Date(f.date).toLocaleString('en-US',{month:'long'})===m).sort((a,b)=>a.date.localeCompare(b.date));counterEl.textContent=`${items.length} upcoming festival${items.length===1?'':'s'}`;if(!items.length){listEl.innerHTML='<div class="empty">No festivals found for this filter.</div>';return;}listEl.innerHTML=items.map(f=>`<article class="card"><div class="thumb" style="background-image:linear-gradient(0deg,rgba(7,11,20,.35),rgba(7,11,20,.1)),url('${f.image}')"><span class="badge">${dl(f.date)}</span></div><div class="content"><h3 class="title">${f.name}</h3><div class="sub">${fd(f.date)} · ${f.city}</div><div class="chips">${f.tags.map(t=>`<span class='chip'>${t}</span>`).join('')}</div><div class="actions"><span class="date">${new Date(f.date).toLocaleDateString('en-GB')}</span><a class="link" href="${f.url}" target="_blank" rel="noopener">Get tickets</a></div></div></article>`).join('');}
+searchEl.addEventListener('input',render);monthEl.addEventListener('change',render);render();
+</script>
 </body>
 </html>
